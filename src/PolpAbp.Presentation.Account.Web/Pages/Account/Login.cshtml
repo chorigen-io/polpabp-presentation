@@ -62,6 +62,27 @@
         const viewModel = new AppViewModel();
         ko.applyBindings(viewModel);
 
+        // The form posts both identifiers, and the browser validates both whether shown or not
+        // (the page's validator ignores nothing), so the identifier the form hides must hold its
+        // placeholder whenever the form shows. Every path from the chooser to the form turns
+        // optionsVisible off -- picking an account, 'Use a different account', removing the last
+        // remembered account, the refresh that finds none left -- so the placeholder is filled
+        // here, once, rather than by each path. 'Use a different account' and the removal filled
+        // none: the hidden field failed validation where no message shows, and Continue sent
+        // nothing (chorigen-identity#566).
+        function fillHiddenIdentifier() {
+            const $hidden = viewModel.isUsingUserName() ? $('#Input_EmailAddress') : $('#Input_UserName');
+            if (!$hidden.val()) {
+                $hidden.val(viewModel.isUsingUserName() ? '__dummy@dummy.net' : '__dummy');
+            }
+        }
+
+        viewModel.optionsVisible.subscribe(function (visible) {
+            if (!visible) {
+                fillHiddenIdentifier();
+            }
+        });
+
         function refreshUserOptions(initState) {
             let users = Lockr.get('users');
             if (users && users.length) {
