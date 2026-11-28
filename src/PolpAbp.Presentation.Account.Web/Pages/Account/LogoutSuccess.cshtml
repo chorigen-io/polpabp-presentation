@@ -57,6 +57,14 @@
     You have successfully signed out. We hope to see you back again soon!
 </p>
 
+@*  The way back in: without it the page was a dead end, its only control the clean-up below.
+    The sign-in link the resend-activation success page carries. *@
+<div class="d-grid gap-2 mb-4">
+    <a abp-button="Primary" asp-page="/Account/Login">
+        @L["Account_SignIn_Heading"]
+    </a>
+</div>
+
 <div class="alert alert-warning">
     If you are using a public machine, please clean up
     the stored information with the button below.
