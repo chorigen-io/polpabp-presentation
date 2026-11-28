@@ -77,9 +77,10 @@ namespace PolpAbp.Presentation.Account.Web.Pages.Account
                 try
                 {
                     // Only the identifier in use need be posted. The page's script fills the
-                    // hidden one with a placeholder on every path that shows the form except
-                    // 'Use a different account', so an empty hidden identifier gets the same
-                    // placeholder here and its [Required] error, recorded at binding, is dropped.
+                    // hidden one with a placeholder wherever it shows the form; a post made
+                    // without that script carries it empty, so an empty hidden identifier gets
+                    // the same placeholder here and its [Required] error, recorded at binding,
+                    // is dropped.
                     if (Input.IsUsingUserName)
                     {
                         if (string.IsNullOrEmpty(Input.EmailAddress))
